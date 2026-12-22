@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Laundry &amp; Linens · Trailer walk</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        font: 14px system-ui;
+        background: #d6e5e6;
+        color: #123849;
+      }
+      canvas,
+      #fallback {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: contain;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      header,
+      footer {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        left: 0;
+        width: 100%;
+        padding: 22px 3%;
+        pointer-events: none;
+      }
+      header {
+        top: 0;
+        background: linear-gradient(#e5eff0aa, transparent);
+      }
+      footer {
+        bottom: 0;
+        flex-direction: column;
+        background: linear-gradient(transparent, #081f2e80);
+        color: white;
+        padding-bottom: max(18px, env(safe-area-inset-bottom));
+      }
+      button,
+      nav,
+      .brand {
+        color: #14394c;
+        background: #fcfbf5f5;
+        border: 1px solid #ffffff80;
+        border-radius: 32px;
+        box-shadow: 0 4px 22px #0d344428;
+        pointer-events: auto;
+      }
+      button {
+        min-width: 44px;
+        height: 44px;
+        font: bold 13px system-ui;
+        cursor: pointer;
+        padding: 0 15px;
+      }
+      button:hover,
+      button.on {
+        background: #124957;
+        color: white;
+      }
+      .brand {
+        font: 22px Georgia;
+        margin-right: auto;
+        padding: 10px 22px;
+        border-radius: 15px;
+      }
+      small {
+        font: 600 9px system-ui;
+        letter-spacing: 1.65px;
+        display: block;
+        color: #157369;
+        margin-top: 3px;
+      }
+      nav {
+        padding: 4px;
+        display: flex;
+      }
+      nav button {
+        box-shadow: none;
+        border: none;
+        background: none;
+      }
+      #hint {
+        font-size: 13px;
+        text-shadow: 0 1px 5px #000;
+      }
+      #side {
+        background: #164b59;
+        color: white;
+      }
+      #side.on {
+        background: #008274;
+      }
+      #reset {
+        font-size: 22px;
+        padding: 0;
+      }
+      #note {
+        position: absolute;
+        bottom: 22px;
+        right: 2%;
+        background: #102b3bcc;
+        color: white;
+        font: 600 10px system-ui;
+        letter-spacing: 1.3px;
+        padding: 7px 12px;
+        border-radius: 4px;
+        pointer-events: none;
+      }
+      #stick {
+        display: none;
+        position: absolute;
+        bottom: 135px;
+        left: 18px;
+        width: 94px;
+        height: 94px;
+        border: 1px solid #fff9;
+        background: #14334452;
+        border-radius: 100%;
+        touch-action: none;
+      }
+      i {
+        position: absolute;
+        top: 26px;
+        left: 26px;
+        border-radius: 100%;
+        width: 40px;
+        height: 40px;
+        background: #fffffff2;
+      }
+      #loading {
+        position: absolute;
+        top: 46%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fcfbf5;
+        padding: 14px 24px;
+        border-radius: 14px;
+        white-space: nowrap;
+      }
+      #format {
+        position: absolute;
+        right: 3%;
+        top: 108px;
+        display: flex;
+        gap: 5px;
+        flex-direction: column;
+      }
+      #format button {
+        font-size: 12px;
+      }
+      @media (pointer: coarse) {
+        #stick {
+          display: block;
+        }
+      }
+      @media (max-width: 1230px) {
+        #note {
+          bottom: 119px;
+          right: 12px;
+          font-size: 8px;
+        }
+        #format {
+          top: 86px;
+        }
+      }
+      @media (max-width: 420px) {
+        nav button {
+          padding: 0 6px !important;
+        }
+        #hint {
+          max-width: 96%;
+          text-align: center;
+        }
+      }
+      @media (max-width: 630px) {
+        header {
+          padding: 10px;
+          gap: 4px;
+          flex-wrap: wrap;
+        }
+        .brand {
+          font-size: 16px;
+          padding: 9px 10px;
+        }
+        small {
+          font-size: 7px;
+          letter-spacing: 0.8px;
+        }
+        button {
+          padding: 0 9px;
+          font-size: 12px;
+        }
+        footer {
+          padding: 14px 0 16px;
+        }
+        #hint {
+          font-size: 11px;
+        }
+        #format {
+          top: 76px;
+        }
+        #format button {
+          font-size: 10px;
+        }
+        #note {
+          bottom: 107px;
+        }
+      }
+      @media (max-height: 480px) {
+        #stick {
+          bottom: 15px;
+        }
+        #hint {
+          display: none;
+        }
+        header {
+          padding: 5px 12px;
+        }
+        footer {
+          padding: 5px;
+        }
+        #format {
+          top: 80px;
+        }
+        #note {
+          bottom: 64px;
+        }
+        #format {
+          top: 60px;
+        }
+        #format button {
+          height: 38px;
+        }
+      }
+      .clean header,
+      .clean footer,
+      .clean #stick,
+      .clean #format,
+      .inspect #stick,
+      .plan #stick,
+      [hidden] {
+        display: none !important;
+      }
+      .clean #note {
+        bottom: 12px;
+      }
+      @media (max-height: 490px) {
+        #format {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      #intro {
+        border: 0;
+        background: #092c39;
+        color: #fff;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        max-width: none;
+        padding: 0;
+        overflow: hidden;
+      }
+      #intro[open] {
+        display: grid;
+        place-items: center;
+      }
+      #intro img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: absolute;
+      }
+      #intro section {
+        position: absolute;
+        bottom: 0;
+        text-align: center;
+        padding: 58px 10px max(18px, env(safe-area-inset-bottom));
+        background: linear-gradient(transparent, #061a25ee);
+        width: 100%;
+      }
+      #intro p {
+        margin: 9px auto 0;
+        letter-spacing: 1.8px;
+        font: 600 10px system-ui;
+        color: #fff;
+      }
+      #tour {
+        font-size: 15px;
+        padding: 0 26px;
+        height: 48px;
+      }
+      #render {
+        border-radius: 12px;
+      }
+      @media (max-aspect-ratio: 1/1) {
+        #intro section {
+          bottom: 8%;
+          background: none;
+        }
+        #intro img {
+          object-fit: contain;
+        }
+      }
+      @media (max-height: 520px) {
+        #intro section {
+          padding: 10px;
+        }
+        #tour {
+          height: 34px;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CEzkGH-6.js"></script>
+  </head>
+  <body>
+    <dialog id="intro" aria-label="Crystal Beach concept rendering">
+      <img
+        id="photo"
+        src="./exterior.jpg"
+        alt="Proposed Washateria trailer outside the blue Crystal Beach building"
+      />
+      <section>
+        <button id="tour">Enter 3D walkthrough →</button>
+        <p>CRYSTAL BEACH · CONCEPT RENDERING · V0.7</p>
+      </section>
+    </dialog>
+    <canvas></canvas
+    ><img id="fallback" hidden alt="Exterior concept rendering" />
+    <header>
+      <a
+        class="brand"
+        style="text-decoration: none"
+        id="brand"
+        download="Washateria-Sign-v0.7.0.png"
+      >
+        Washateria<small>SAVE SIGN ↓</small>
+      </a>
+      <button id="side">Left ⇄</button><button id="quality">Auto</button
+      ><button id="reset" title="Reset" aria-label="Reset">↺</button>
+    </header>
+    <div id="format">
+      <button id="render">Photo</button><button id="site">Site</button
+      ><button id="road">Road</button><button id="chassis">Chassis</button>
+      <button id="hide">Hide UI</button
+      ><select
+        id="ratio"
+        aria-label="Still aspect ratio"
+        style="
+          border: 0;
+          border-radius: 16px;
+          background: floralwhite;
+          color: #14394c;
+          padding: 8px;
+        "
+      >
+        <option>16:9</option>
+        <option>4:5</option>
+        <option>9:16</option></select
+      ><button id="shot">Still ↓</button>
+    </div>
+    <div id="stick"><i></i></div>
+    <footer>
+      <nav>
+        <button>Approach</button><button>Entrance</button><button>Inside</button
+        ><button>Readers</button><button>Plan</button>
+      </nav>
+      <span id="hint"
+        >WASD to walk · Drag to look · Tap the floor to move · H to hide
+        controls</span
+      >
+    </footer>
+    <div id="note">CONCEPT • SITE + EQUIPMENT PROVISIONAL</div>
+    <div id="loading">Preparing walkthrough…</div>
+  </body>
+</html>
